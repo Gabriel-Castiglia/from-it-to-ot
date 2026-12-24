@@ -1,0 +1,30 @@
+1	Example log built for the book (generic structure; descriptive names and messages)
+8	Performance counter = 4990746094871
+39	Start:  Encapsulation test ------------------------------
+41	  Start:  Reserved commands
+120	  Start:  ListIdentity
+180	  End:  ListIdentity
+445	End:  Encapsulation test
+447	Start:  Identity object ----------------------------
+459	  Start:  Attribute reads
+1230	    Encapsulation Header 70 00 1E 00 02 00 01 12 00 00 00 00 F6 FF 09 00 00 00 00 00 00 00 00 00
+1232	    CIP Data  0E 03 20 01 24 01 30 19
+1236	    CIP Data  8E 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00
+1240	    CIP Data  0E 03 20 5D 24 01 30 02
+1244	    CIP Data  8E 00 05 00
+1248	    CIP Data  0E 03 20 5D 24 01 30 03
+1252	    CIP Data  8E 00 05 00
+1256	    CIP Data  0E 04 21 00 0F 01 24 01 30 01
+1260	    CIP Data  8E 00 05 00
+1264	    CIP Data  0E 04 21 00 10 01 24 01 30 01
+1268	    CIP Data  8E 00 05 00
+1269	    *** ERROR: unexpected success; attribute 25 is declared not implemented
+1290	  End:  Attribute reads
+1301	  Start:  Common services
+1388	  End:  Common services
+1390	End:  Identity object
+25090	Start:  Object 0x01 with LFO ----------------------
+25102	  Start:  Attribute reads
+25171	    *** ERROR: unexpected success; attribute 25 is declared not implemented
+25190	  End:  Attribute reads
+25300	End:  Object 0x01 with LFO

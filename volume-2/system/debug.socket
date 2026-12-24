@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/debug.socket
+[Socket]
+# the port where Eclipse's gdb connects; only on the local interface:
+# it cannot be reached from the network, Eclipse comes in through an SSH tunnel
+ListenStream=127.0.0.1:2345
+# one instance of the service per connection
+Accept=yes
+[Install]
+WantedBy=sockets.target

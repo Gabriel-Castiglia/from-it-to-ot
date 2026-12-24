@@ -1,0 +1,12 @@
+# what compiling and testing generate
+*.o
+*.d
+!*.d/
+*.so
+*.exe
+*.map
+*.pcap
+*.bin
+__pycache__/
+.venv/
+12_modules/app

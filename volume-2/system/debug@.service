@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/debug@.service
+[Service]
+# WARNING: each connection starts the MainDevice, and as root: only on a test bench and with power removed
+WorkingDirectory=/home/operator/maindevice
+ExecStart=/usr/bin/gdbserver --once stdio ./maindevice
+# --once: finish when the client disconnects (otherwise it keeps waiting with the
+#         process stopped behind it); stdio: the connection arrives through standard input/output
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal

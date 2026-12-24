@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/nic-no-coalescing@.service - one instance per interface
+[Unit]
+Description=No interrupt coalescing on %i
+# it exists only while the interface exists
+BindsTo=sys-subsystem-net-devices-%i.device
+# and it runs only when the interface appears
+After=sys-subsystem-net-devices-%i.device
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/ethtool -C %i rx-usecs 0
+# transmission, if it is separate; the hyphen: if the driver does not accept it, it is not a failure
+ExecStart=-/usr/sbin/ethtool -C %i tx-usecs 0
+[Install]
+WantedBy=multi-user.target

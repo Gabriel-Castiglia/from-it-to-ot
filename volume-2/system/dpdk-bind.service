@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/dpdk-bind.service
+[Unit]
+Description=Bus ports to vfio-pci for DPDK
+# before the network is configured and before the MainDevice
+Wants=network-pre.target
+Before=network-pre.target maindevice.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/dpdk-bind.sh
+[Install]
+WantedBy=multi-user.target

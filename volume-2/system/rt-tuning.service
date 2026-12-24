@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/rt-tuning.service - applies the tuning at every boot
+[Unit]
+Description=Runtime real-time tuning
+# after the network (no guarantee that a physical card exists yet) and after the service that
+# holds cpu_dma_latency, which the check script looks for
+After=network.target rt-cpu-dma-latency.service
+# the MainDevice starts with the machine already tuned
+Before=maindevice.service
+[Service]
+# runs once and finishes
+Type=oneshot
+# but it stays "active", so you can see that it ran
+RemainAfterExit=yes
+# CPU_RT, the CPU to check, comes from here
+EnvironmentFile=/etc/rt-tuning.conf
+ExecStart=/usr/local/sbin/10_rt_apply.sh
+# check and leave it in the journal (with an empty CPU_RT it exits with an error: nothing to check)
+ExecStartPost=/usr/local/sbin/10_rt_check.sh ${CPU_RT}
+[Install]
+WantedBy=multi-user.target

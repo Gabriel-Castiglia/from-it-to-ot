@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# WARNING: starts the bus on its own, at every power-on and after a crash (Restart).
+# The program must not enable axes by itself: a person gives that command.
+[Unit]
+Description=EtherCAT MainDevice
+# start after the network is ready
+After=network-online.target
+# and ask for that target to be activated
+Wants=network-online.target
+
+[Service]
+# the launched process IS the service
+Type=simple
+ExecStart=/opt/maindevice/run-service.sh
+# if it crashes, start it again...
+Restart=on-failure
+# ...after waiting 5 seconds
+RestartSec=5
+# allow real-time priorities up to 99
+LimitRTPRIO=99
+# allow locking all the memory (mlockall, hugepages)
+LimitMEMLOCK=infinity
+# what it prints goes to the journal
+StandardOutput=journal
+
+[Install]
+# hook it to the normal console boot
+WantedBy=multi-user.target

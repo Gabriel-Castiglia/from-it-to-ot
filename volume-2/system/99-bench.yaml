@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/netplan/99-bench.yaml   (YAML: indentation with SPACES is part of the syntax)
+network:
+  version: 2
+  renderer: networkd          # what applies the configuration underneath
+  ethernets:
+    eno1:                     # the card on the work network
+      dhcp4: false            # static address, do not request it over DHCP
+      addresses: [192.0.2.182/24]
+      routes:
+        - to: default
+          via: 192.0.2.1      # the default gateway (chapter 4 of Volume 1)
+      nameservers:            # the DNS server: without it, apt cannot resolve names
+        addresses: [192.0.2.1]
+      optional: true          # do not delay the boot waiting for this card
+    enp2s0:                   # port for an industrial bus: no IP of any kind
+      dhcp4: false
+      link-local: []          # not even the automatic link-local addresses
+      optional: true

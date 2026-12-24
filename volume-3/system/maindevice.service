@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+[Unit]
+Description=EtherCAT MainDevice
+Requires=dpdk-bind.service
+After=dpdk-bind.service network-online.target
+Wants=network-online.target
+
+[Service]
+# it only starts up to Op: a person gives the command to enable and move
+Type=simple
+WorkingDirectory=/home/<user>/ethercat_maindevice
+ExecStartPre=/bin/sleep 5
+ExecStart=/bin/bash -c 'printf "1\n" | /home/<user>/ethercat_maindevice/run-service.sh'
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+LimitMEMLOCK=infinity
+LimitRTPRIO=99
+
+[Install]
+WantedBy=multi-user.target

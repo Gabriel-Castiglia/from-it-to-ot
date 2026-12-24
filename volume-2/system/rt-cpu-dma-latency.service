@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/rt-cpu-dma-latency.service - holds the file open
+[Unit]
+Description=Hold /dev/cpu_dma_latency at 0 us
+[Service]
+ExecStart=/usr/local/sbin/10_hold_latency 0
+# if it dies, the request dies with it: make it come back on its own
+Restart=always
+[Install]
+WantedBy=multi-user.target
