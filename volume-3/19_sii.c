@@ -14,7 +14,7 @@
 static uint8_t sii[MAX_SIZE];
 static size_t  size;                     /* valid bytes in sii[]                    */
 
-/* The words of the SII are 16 bits wide and little-endian (chapter 1 of Volume 1). */
+/* The words of the SII are 16 bits wide and little-endian (chapter 2 of Volume 1). */
 static uint16_t word(size_t w)  { return (uint16_t)(sii[2 * w] | sii[2 * w + 1] << 8); }
 static uint32_t dword(size_t w) { return word(w) | (uint32_t)word(w + 1) << 16; }
 static void put16(size_t w, uint16_t v) { sii[2 * w] = v & 0xFF; sii[2 * w + 1] = v >> 8; }

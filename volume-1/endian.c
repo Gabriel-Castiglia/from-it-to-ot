@@ -63,7 +63,7 @@ int main(void)
     /* In which order does THIS machine store numbers? Store a 1 in 16 bits and look at
        the first byte of the variable: if it is 1, the low byte comes first.
        Looking at the bytes through a uint8_t pointer is allowed: it is the exception
-       to the C rule about pointers of another type (section 1.5). */
+       to the C rule about pointers of another type (section 2.5). */
     uint16_t x = 1;
     printf("this CPU is %s-endian\n", *(uint8_t *)&x ? "little" : "big");
     return 0;

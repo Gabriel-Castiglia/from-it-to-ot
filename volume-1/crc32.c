@@ -29,7 +29,7 @@ int main(void)
     printf("CRC of \"123456789\" = 0x%08X (expected 0xCBF43926)\n",
            (unsigned)crc32_ethernet(test, 9));          /* 9: without the final 0           */
 
-    /* The ARP frame of chapter 1: 42 useful bytes + 18 of padding = 60 bytes. */
+    /* The ARP frame of chapter 2: 42 useful bytes + 18 of padding = 60 bytes. */
     uint8_t frame[64] = {
         0xff,0xff,0xff,0xff,0xff,0xff, 0x00,0x00,0x5e,0x00,0x53,0x01, 0x08,0x06,  /* Ethernet */
         0x00,0x01, 0x08,0x00, 0x06, 0x04, 0x00,0x01,                              /* ARP...   */

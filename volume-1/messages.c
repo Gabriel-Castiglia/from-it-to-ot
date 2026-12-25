@@ -55,7 +55,7 @@ static int recv_message(int s, char *txt, size_t cap)
     uint8_t hdr[2];
     int r = recv_exact(s, hdr, 2);                    /* first, the 2 length bytes    */
     if (r <= 0) return r;
-    size_t n = ((size_t)hdr[0] << 8) | hdr[1];        /* build the length (chapter 1) */
+    size_t n = ((size_t)hdr[0] << 8) | hdr[1];        /* build the length (chapter 2) */
     if (n >= cap) return -1;                          /* too long: invalid message    */
     r = recv_exact(s, (uint8_t *)txt, n);             /* then, exactly n bytes        */
     if (r <= 0) return r;

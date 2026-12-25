@@ -27,7 +27,7 @@ struct subdevice {
     struct fmmu f[2]; int nf;     /* its configured FMMUs */
 };
 
-/* Read and write little-endian integers inside the frame (chapter 1 of Volume 1). */
+/* Read and write little-endian integers inside the frame (chapter 2 of Volume 1). */
 static uint16_t le16(const uint8_t *p) { return (uint16_t)(p[0] | p[1] << 8); }
 static void put16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
 static void put32(uint8_t *p, uint32_t v) { for (int i = 0; i < 4; i++) p[i] = (uint8_t)(v >> 8 * i); }

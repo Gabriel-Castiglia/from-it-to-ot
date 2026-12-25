@@ -29,7 +29,7 @@ Each file has two license lines that the book does not print. If the book gives 
 
 | File | Section | What it does | How to compile it |
 |---|---|---|---|
-| `endian.c` | 1.5 | Reads and writes 16-bit and 32-bit values without depending on the byte order of the CPU | `gcc -Wall -Wextra -O2 -o endian endian.c` |
+| `endian.c` | 2.5 | Reads and writes 16-bit and 32-bit values without depending on the byte order of the CPU | `gcc -Wall -Wextra -O2 -o endian endian.c` |
 | `crc32.c` | 3.9 | Calculates and verifies the FCS of an Ethernet frame | `gcc -Wall -Wextra -O2 -o crc32 crc32.c` |
 | `subnet.c` | 4.3 | Calculates the network, broadcast, and host range of an address with a prefix | `gcc -Wall -Wextra -O2 -o subnet subnet.c` |
 | `ipsum.c` | 4.5 | Checksum of the IPv4 header | `gcc -Wall -Wextra -O2 -o ipsum ipsum.c` |
